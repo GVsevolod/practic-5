@@ -1,0 +1,33 @@
+ import math
+
+ def calculate_distance( x1, y1, x2, y2 ):
+     """"
+     Вычисляет расстояние между двумя точками (x1, y1) и (x2, y2).
+     Используется теорема Пифагора: длина стороны - гипотенуза прямоугольного треугольника с катетами (x2 - x1) и (y2 - y1)
+     """
+     dx = x2 - x1 #разница координат по оси Х
+     dy = y2 - y1 #разница координат по оси У
+     return math.sqrt(dx ** 2 + dy ** 2)
+ def calculate_triangle_area( a, b ,c):
+     """"
+     Вычисляет площадь треугольника по формуле Герона.
+
+    Принимает длины 3 сторон (a, b, c), возвращает площадь треугольника.
+     """
+     p = (a + b + c) / 2 #полупериметр
+     return math.sqrt(p *(p - a) * (p - b) * (p - c)) #формула герона.
+
+#считываем координаты 3х сторон
+ax = float(input('Введите x точки A: '))
+ay = float(input('Введите y точки A: '))
+bx = float(input('Введите x точки A: '))
+by = float(input('Введите y точки A: '))
+cx = float(input('Введите x точки A: '))
+cy = float(input('Введите y точки A: '))
+#длины 3 сторон
+side_ab = calculate_distance(ax, ay, bx, by)
+side_bc = calculate_distance(bx, by, cx, cy)
+side_ca = calculate_distance(cx, cy, ax, ay)
+#передаем найденные длины сторон в функции расчета площади.
+area = calculate_triangle_area(side_ab, side_bc, side_ca)
+print(f'Площадь треугольника: {side_ab:.2f}')
