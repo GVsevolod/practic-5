@@ -1,0 +1,5 @@
+weight, height = map(float, input('введите вес (кг) и рост (м) через пробел: ').split())
+
+imt = weight / (height * height) #формула имт
+
+print(f'ваш ИМТ: {imt:.1f}')
