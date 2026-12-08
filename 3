@@ -1,0 +1,9 @@
+USD_TO_RUB = 95.50 #курс usd в рублях
+
+def convert_usd_to_rub(amount_usd):
+    """"ковертирует сумму из юсд в рубли"""
+    return amount_usd * USD_TO_RUB
+
+amount = float(input('введите сумму в usd: '))
+rub = convert_usd_to_rub(amount)
+print(f'{amount:.2f} USD = {rub:.2f} руб.')
